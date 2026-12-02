@@ -96,11 +96,14 @@ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
 
 // แผนผังสายคัดตัวแทน CS (แสดงตอนยังรอผลรอบแรก)
-const BN=(t,c)=>`<div class="node${c?' '+c:''}" style="font-weight:800;font-size:13px">${t}</div>`;
-const BRACKET=`<div class="tree" style="margin-top:14px">${BN('WIN เป็นตัวแทนของ CS','champ')}<div class="vl"></div>
-<div class="kids"><div class="kid">${BN('WIN,WIN')}</div>
-<div class="kid">${BN('WL,LL')}<div class="vl"></div>
-<div class="kids"><div class="kid">${BN('WIN,LOSE')}</div><div class="kid">${BN('LOSE,LOSE')}</div></div></div></div></div>`;
+const BRACKET=`<div class="tree" style="margin-top:14px">
+<div class="node champ"><b>WIN เป็นตัวแทนของ CS · นัดชิง</b><div class="m"><div class="t">อันดับ 1<small>WIN,WIN</small></div><div class="s">vs</div><div class="t">ผู้ชนะ อันดับ 2 / 3<small>WL,LL</small></div></div></div>
+<div class="vl"></div>
+<div class="kids">
+<div class="kid"><div class="node"><b>WIN,WIN (รอแข่ง)</b>อันดับ 1 ชนะ 2 นัด</div></div>
+<div class="kid"><div class="node"><b>WL,LL (ผู้ชนะ 2 vs 3)</b>ไปเจออันดับ 1</div><div class="vl"></div>
+<div class="node"><b>แพ้ออก</b><div class="m"><div class="t">อันดับ 2<small>WIN,LOSE</small></div><div class="s">vs</div><div class="t">อันดับ 3<small>LOSE,LOSE</small></div></div></div></div>
+</div></div>`;
 
 function pairs(){const p=[];for(let i=0;i<S.teams.length;i++)for(let j=i+1;j<S.teams.length;j++)p.push([S.teams[i].id,S.teams[j].id]);return p}
 function standings(){
@@ -132,7 +135,7 @@ function render(){
   // bracket (3 teams)
   h+=`<div class="card"><h2>🎯 รอบคัดตัวแทน CS</h2>`;
   if(S.teams.length!==3){h+=`<p class="note">สายคัดตัวแทนตามแผนผังใช้กับ 3 ทีม (ขณะนี้มี ${S.teams.length} ทีม) ดูอันดับจากตารางคะแนนด้านบน</p>`}
-  else if(st.some(r=>r.p<2)){h+=`<p class="note">รอผลการแข่งขันรอบแรกให้ครบทุกคู่ (ทีมละ 2 แมตช์) ก่อน</p>`+BRACKET}
+  else if(st.some(r=>r.p<2)){h+=`<p class="note">รอผลการแข่งขันให้ครบทุกคู่ก่อน (แพ้ออก) ขอให้โชคดี 🍀</p>`+BRACKET}
   else if(new Set(st.map(r=>r.w)).size<3){h+=`<p class="note">ผลชนะ/แพ้ยังไม่ชัดเจน (เสมอหรือวนกัน) กรุณาตรวจคะแนนอีกครั้ง</p>`+BRACKET}
   else{
     const [ww,wl,ll]=st.map(r=>r.id);
