@@ -46,35 +46,54 @@ td:nth-child(2),th:nth-child(2){text-align:left}
 .w{color:var(--ok)}.l{color:var(--no)}
 .tag{font-size:11px;background:var(--ac);color:#000;border-radius:99px;padding:1px 8px;font-weight:800}
 button{font:inherit;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;background:var(--ac);color:#000;font-weight:600}
+button:disabled{opacity:.6;cursor:wait}
 button.g{background:transparent;border:1px solid var(--bd);color:var(--tx)}
 button.d{background:var(--no);color:#fff;padding:4px 10px}
 input[type=number]{width:60px;padding:6px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit;text-align:center}
-input[type=text]{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;flex:1;min-width:0}
+input[type=text],input[type=password]{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;flex:1;min-width:0;width:100%}
 .row{display:flex;gap:8px;margin-top:10px}
 .br{display:grid;gap:10px}
 .node{border:1px dashed var(--bd);border-radius:10px;padding:10px;text-align:center}
 .node b{display:block;font-size:12px;color:var(--mu);font-weight:600}
 .champ{border:2px solid var(--ac);font-weight:800}
 .note{color:var(--mu);font-size:13px}
-#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--hd);color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;display:none}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--hd);color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;display:none;z-index:20}
+#mod{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+#mod .box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;width:100%;max-width:340px}
+#mod .box h2{margin-bottom:4px}
+#mod .box label{display:block;font-size:13px;color:var(--mu);margin-top:10px;margin-bottom:2px}
 </style>
-<style>artifact-sync,artifact-local{display:contents}</style></head>
+</head>
 <body>
 <header><h1>PUBG <span>MOBILE</span> · ตารางแข่งขันคัดทีม</h1><p>ทุกทีมแข่งกันครบ · WIN เป็นตัวแทนของ CS</p></header>
 <main>
-<div class="bar"><span class="note" id="role">โหมดผู้ชม</span><span><button class="g" id="themeBtn">🌙 โหมดมืด</button> <button class="g" id="loginBtn">เข้าสู่ระบบแอดมิน</button></span></div>
+<div class="bar"><span class="note" id="role">โหมดผู้ชม</span><span><button class="g" id="themeBtn">🌙 โหมดมืด</button> <button class="g" id="loginBtn">เข้าสู่ระบบแอดมิน</button><button class="g" id="logoutBtn" style="display:none">ออกจากระบบ</button></span></div>
 <div class="lay"><div id="app"></div><aside id="side"></aside></div>
 </main>
 <div id="msg"></div>
+<div id="mod"><form class="box" id="loginForm" autocomplete="on">
+<h2>เข้าสู่ระบบแอดมิน</h2>
+<label for="lu">ชื่อผู้ใช้</label><input type="text" id="lu" name="username" autocomplete="username" autocapitalize="off">
+<label for="lp">รหัสผ่าน</label><input type="password" id="lp" name="password" autocomplete="current-password">
+<div class="row"><button type="submit">เข้าสู่ระบบ</button><button type="button" class="g" id="lcancel">ยกเลิก</button></div>
+</form></div>
 <script id="data" type="application/json">{"nid":4,"teams":[{"id":1,"name":"ทีมที่ 1"},{"id":2,"name":"ทีมที่ 2"},{"id":3,"name":"ทีมที่ 3"}],"scores":{"1_2":[40,13]},"po":{}}</script>
 <script>
+// ===== ตั้งค่า =====
+const REPO={owner:'bunlai67',repo:'pubg-schedule',branch:'main',file:'data.json'};
+// แฮช SHA-256 ของ "ชื่อผู้ใช้:รหัสผ่าน" (ไม่เก็บรหัสผ่านตรง ๆ ในโค้ด)
+const ADMIN_HASH='1dfb626e26de050fa261993cf663adf96ac4d3eeb2b9d9c467e9cea715508a1f';
+const API='https://api.github.com/repos/'+REPO.owner+'/'+REPO.repo+'/contents/'+REPO.file;
+
 let S=JSON.parse(document.getElementById('data').textContent);
-let admin=false,art=null,dirty=false;
+let admin=false,dirty=false;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nm=id=>(S.teams.find(t=>t.id===id)||{name:'?'}).name;
 const num=v=>(v===undefined||v===null||v==='')?null:Number(v);
-const toast=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',2500)};
+const toast=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display='none',3000)};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
 
 function pairs(){const p=[];for(let i=0;i<S.teams.length;i++)for(let j=i+1;j<S.teams.length;j++)p.push([S.teams[i].id,S.teams[j].id]);return p}
 function standings(){
@@ -126,11 +145,15 @@ function render(){
   h+=`</div>`;
   // admin panel
   if(admin){
+    const hasTok=!!ls.get('pubg-gh-token');
     h+=`<div class="card"><h2>⚙️ จัดการทีม (แอดมิน)</h2>`;
     S.teams.forEach(t=>{h+=`<div class="row" style="align-items:center"><input type="text" data-n="${t.id}" value="${esc(t.name)}"><button class="d" data-del="${t.id}">ลบ</button></div>`});
     h+=`<div class="row"><input type="text" id="newTeam" placeholder="ชื่อทีมใหม่"><button id="addT">เพิ่มทีม</button></div>
     <div class="row"><button id="pub">💾 บันทึกและเผยแพร่</button><button class="g" id="rst">ล้างคะแนนทั้งหมด</button></div>
-    <p class="note">กดบันทึกเพื่อให้ผู้ชมเห็นข้อมูลล่าสุด · เพิ่ม/ลบทีมแล้วตารางคู่แข่งจะสร้างใหม่อัตโนมัติ</p></div>`;
+    <p class="note">${dirty?'⚠️ มีการแก้ไขที่ยังไม่ได้บันทึก · ':''}กดบันทึกเพื่อให้ผู้ชมเห็นข้อมูลล่าสุด (ผู้ชมจะเห็นภายใน ~1 นาที) · เพิ่ม/ลบทีมแล้วตารางคู่แข่งจะสร้างใหม่อัตโนมัติ</p>
+    <h2 style="margin-top:16px">🔑 โทเคน GitHub</h2>
+    <p class="note" style="margin:0">${hasTok?'บันทึกโทเคนไว้ในเบราว์เซอร์นี้แล้ว':'ต้องใส่โทเคนครั้งเดียวก่อนจึงจะบันทึกขึ้น GitHub ได้ (วิธีสร้างดูในคู่มือ)'}</p>
+    <div class="row"><input type="password" id="tok" placeholder="${hasTok?'ใส่โทเคนใหม่เพื่อเปลี่ยน':'วางโทเคน github_pat_...'}" autocomplete="off"><button id="saveTok">เก็บโทเคน</button>${hasTok?'<button class="g" id="delTok">ลบ</button>':''}</div></div>`;
   }
   $('#app').innerHTML=h;
   const all=ps.map(([a,b])=>['รอบแรก',a,b,S.scores[a+'_'+b]||[]]).concat(extra);
@@ -146,6 +169,14 @@ function render(){
   $('#side').innerHTML=`<div class="card"><h2>📋 ผลแต่ละนัด</h2><p class="note" style="margin:0 0 6px">แข่งแล้ว ${done} / ${all.length} นัด</p><div>${chips}</div>${sd||'<p class="note">ยังไม่มีข้อมูล</p>'}</div>`;
 }
 
+// เก็บตำแหน่งที่กำลังพิมพ์ไว้ ไม่ให้หลุดโฟกัสตอนวาดใหม่
+function keepFocusRender(){
+  const a=document.activeElement;
+  const info=a&&a.dataset&&(a.dataset.k!==undefined?{s:`[data-k="${a.dataset.k}"][data-i="${a.dataset.i}"]`}:a.dataset.n!==undefined?{s:`[data-n="${a.dataset.n}"]`}:null);
+  render();
+  if(info){const el=document.querySelector(info.s);if(el)el.focus()}
+}
+
 document.addEventListener('change',e=>{
   const t=e.target;if(!admin)return;
   if(t.dataset.k){
@@ -157,43 +188,81 @@ document.addEventListener('change',e=>{
 document.addEventListener('click',async e=>{
   const t=e.target;
   if(t.id==='themeBtn'){setTheme(curDark()?'light':'dark',true)}
-  if(t.id==='loginBtn'){await initAdmin(true)}
+  if(t.id==='loginBtn'){openLogin()}
+  if(t.id==='lcancel'||t.id==='mod'){closeLogin()}
+  if(t.id==='logoutBtn'){if(!dirty||confirm('มีการแก้ไขที่ยังไม่ได้บันทึก ออกจากระบบเลยไหม?')){setAdmin(false);ss.del('pubg-admin');loadRemote()}}
   if(!admin)return;
   if(t.dataset.del){if(confirm('ลบทีมนี้?')){const id=+t.dataset.del;S.teams=S.teams.filter(a=>a.id!==id);
     Object.keys(S.scores).forEach(k=>{if(k.split('_').includes(String(id)))delete S.scores[k]});S.po={};dirty=true;render()}}
   if(t.id==='addT'){const v=$('#newTeam').value.trim();if(v){S.teams.push({id:S.nid++,name:v});S.po={};dirty=true;render()}}
   if(t.id==='rst'){if(confirm('ล้างคะแนนทั้งหมด?')){S.scores={};S.po={};dirty=true;render()}}
   if(t.id==='pub')await publish();
+  if(t.id==='saveTok'){const v=$('#tok').value.trim();if(v){ls.set('pubg-gh-token',v);toast('เก็บโทเคนแล้ว');render()}else toast('กรุณาวางโทเคนก่อน')}
+  if(t.id==='delTok'){ls.del('pubg-gh-token');toast('ลบโทเคนแล้ว');render()}
 });
 
+// ===== เข้าสู่ระบบ =====
+async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function openLogin(){$('#mod').style.display='flex';$('#lu').focus()}
+function closeLogin(){$('#mod').style.display='none';$('#lp').value=''}
+function setAdmin(v){
+  admin=v;
+  $('#role').textContent=v?'โหมดแอดมิน (แก้ไขได้)':'โหมดผู้ชม';
+  $('#loginBtn').style.display=v?'none':'';
+  $('#logoutBtn').style.display=v?'':'none';
+  render();
+}
+$('#loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!(window.crypto&&crypto.subtle)){toast('เบราว์เซอร์นี้ไม่รองรับ (ต้องเปิดผ่าน https)');return}
+  const h=await sha256($('#lu').value.trim()+':'+$('#lp').value);
+  if(h===ADMIN_HASH){ss.set('pubg-admin','1');closeLogin();setAdmin(true);toast('เข้าสู่ระบบแล้ว')}
+  else{toast('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');$('#lp').value='';$('#lp').focus()}
+});
+
+// ===== โหลด/บันทึกข้อมูลผ่าน GitHub =====
+async function loadRemote(){
+  if(admin&&dirty)return; // อย่าทับสิ่งที่แอดมินกำลังแก้
+  try{
+    const r=await fetch(API+'?ref='+REPO.branch+'&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});
+    if(!r.ok)return; // ยังไม่มี data.json → ใช้ข้อมูลในหน้านี้ไปก่อน
+    const d=await r.json();
+    if(d&&Array.isArray(d.teams)&&d.scores&&d.po){S=d;render()}
+  }catch(e){}
+}
+function b64(str){const by=new TextEncoder().encode(str);let s='';by.forEach(c=>s+=String.fromCharCode(c));return btoa(s)}
 async function publish(){
-  if(!art){toast('ไม่มีสิทธิ์เผยแพร่');return}
-  const c=document.documentElement.cloneNode(true);
-  c.querySelector('#app').innerHTML='';c.querySelector('#side').innerHTML='';c.removeAttribute('data-theme');c.querySelector('#loginBtn').removeAttribute('style');c.querySelector('#themeBtn').textContent='🌙 โหมดมืด';
-  c.querySelector('#msg').removeAttribute('style');
-  c.querySelector('#msg').textContent='';
-  c.querySelector('#role').textContent='โหมดผู้ชม';
-  c.querySelector('#data').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
-  try{await art.publish('<!DOCTYPE html>\n'+c.outerHTML);dirty=false;toast('บันทึกแล้ว')}
-  catch(err){toast('บันทึกไม่สำเร็จ: '+(err&&err.code||'error'))}
+  const tok=ls.get('pubg-gh-token');
+  if(!tok){toast('ใส่โทเคน GitHub ก่อน (ช่องด้านล่าง)');return}
+  const btn=$('#pub');btn.disabled=true;btn.textContent='กำลังบันทึก...';
+  const H={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+  try{
+    let sha;
+    const g=await fetch(API+'?ref='+REPO.branch+'&t='+Date.now(),{headers:H,cache:'no-store'});
+    if(g.ok){sha=(await g.json()).sha}
+    else if(g.status!==404){throw {st:g.status}}
+    const body={message:'อัปเดตผลการแข่งขัน',content:b64(JSON.stringify(S,null,1)),branch:REPO.branch};
+    if(sha)body.sha=sha;
+    const p=await fetch(API,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!p.ok)throw {st:p.status};
+    dirty=false;toast('บันทึกแล้ว ผู้ชมจะเห็นภายใน ~1 นาที');
+  }catch(err){
+    const st=err&&err.st;
+    toast(st===401?'โทเคนไม่ถูกต้องหรือหมดอายุ':st===403||st===404?'โทเคนไม่มีสิทธิ์เขียนใน repo นี้':'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง');
+  }
+  render();
 }
 
-async function initAdmin(manual){
-  try{
-    const c=window.claude;if(!c){if(manual)toast('ต้องเปิดผ่านลิงก์ claude.ai');return}
-    const u=await c.use('user');art=await c.use('artifact');
-    const ok=u?await u.canEdit():false;
-    if(ok&&art){admin=true;$('#role').textContent='โหมดแอดมิน (แก้ไขได้)';$('#loginBtn').style.display='none';render()}
-    else if(manual)toast('ล็อกอิน claude.ai ด้วยบัญชีเจ้าของเว็บก่อน');
-  }catch(e){if(manual)toast('เข้าสู่ระบบไม่สำเร็จ')}
-}
 var extra=[];
 function curDark(){const d=document.documentElement.dataset.theme;return d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
-function setTheme(v,save){document.documentElement.dataset.theme=v;$('#themeBtn').textContent=v==='dark'?'☀️ โหมดสว่าง':'🌙 โหมดมืด';if(save){try{localStorage.setItem('pubg-theme',v)}catch(e){}}}
-let sv=null;try{sv=localStorage.getItem('pubg-theme')}catch(e){}
+function setTheme(v,save){document.documentElement.dataset.theme=v;$('#themeBtn').textContent=v==='dark'?'☀️ โหมดสว่าง':'🌙 โหมดมืด';if(save)ls.set('pubg-theme',v)}
+const sv=ls.get('pubg-theme');
 if(sv==='dark'||sv==='light')setTheme(sv,false);else $('#themeBtn').textContent=curDark()?'☀️ โหมดสว่าง':'🌙 โหมดมืด';
-render();initAdmin(false);
+
+window.addEventListener('beforeunload',e=>{if(admin&&dirty){e.preventDefault();e.returnValue=''}});
+render();
+if(ss.get('pubg-admin')==='1')setAdmin(true);
+loadRemote();
+setInterval(()=>{if(!admin)loadRemote()},60000);
 </script>
-
-
 </body></html>
