@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PUBG MOBILE – ตารางแข่งขันคัดทีม</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#161b22;--mu:#667085;--bd:#dde3ea;--ac:#f59e0b;--ok:#16a34a;--no:#dc2626;--hd:#111827;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--card:#161b22;--tx:#e6edf3;--mu:#8b949e;--bd:#30363d;--hd:#010409;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--tx:#e6edf3;--mu:#8b949e;--bd:#30363d;--hd:#010409;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;line-height:1.5}
+header{background:var(--hd);color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:20px;font-weight:800}
+header h1 span{color:var(--ac)}
+header p{margin:2px 0 0;color:#9ca3af;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+aside{position:sticky;top:calc(10px + env(safe-area-inset-top,0px))}
+@media (max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+.hi{padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}.hi:last-child{border:0}
+.hi small{color:var(--mu);display:block;font-size:11px}
+.hr{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.bw,.bl,.bp{font-size:11px;border-radius:99px;padding:0 8px;font-weight:700;margin-left:4px}
+.bw{background:var(--ok);color:#fff}.bl{background:var(--no);color:#fff}.bp{background:var(--bd);color:var(--mu)}
+.tree{display:flex;flex-direction:column;align-items:center}
+.vl{width:2px;height:16px;background:var(--mu)}
+.kids{display:flex;gap:12px;width:100%;align-items:flex-start;justify-content:center;border-top:2px solid var(--mu);padding-top:16px}
+.kid{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.tree .node{width:100%}
+.tree .m .t{font-size:13px}.tree .m .t small{display:block;color:var(--mu);font-weight:400;font-size:10px}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:12px}
+td:nth-child(2),th:nth-child(2){text-align:left}
+.m{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.m:last-child{border:0}
+.m .t{font-weight:600}.m .t:last-child{text-align:right}
+.s{font-weight:800;font-size:18px;text-align:center;min-width:76px}
+.w{color:var(--ok)}.l{color:var(--no)}
+.tag{font-size:11px;background:var(--ac);color:#000;border-radius:99px;padding:1px 8px;font-weight:800}
+button{font:inherit;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;background:var(--ac);color:#000;font-weight:600}
+button.g{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+button.d{background:var(--no);color:#fff;padding:4px 10px}
+input[type=number]{width:60px;padding:6px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit;text-align:center}
+input[type=text]{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;flex:1;min-width:0}
+.row{display:flex;gap:8px;margin-top:10px}
+.br{display:grid;gap:10px}
+.node{border:1px dashed var(--bd);border-radius:10px;padding:10px;text-align:center}
+.node b{display:block;font-size:12px;color:var(--mu);font-weight:600}
+.champ{border:2px solid var(--ac);font-weight:800}
+.note{color:var(--mu);font-size:13px}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--hd);color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;display:none}
+</style>
+<style>artifact-sync,artifact-local{display:contents}</style></head>
+<body>
+<header><h1>PUBG <span>MOBILE</span> · ตารางแข่งขันคัดทีม</h1><p>ทุกทีมแข่งกันครบ · WIN เป็นตัวแทนของ CS</p></header>
+<main>
+<div class="bar"><span class="note" id="role">โหมดผู้ชม</span><span><button class="g" id="themeBtn">🌙 โหมดมืด</button> <button class="g" id="loginBtn">เข้าสู่ระบบแอดมิน</button></span></div>
+<div class="lay"><div id="app"></div><aside id="side"></aside></div>
+</main>
+<div id="msg"></div>
+<script id="data" type="application/json">{"nid":4,"teams":[{"id":1,"name":"ทีมที่ 1"},{"id":2,"name":"ทีมที่ 2"},{"id":3,"name":"ทีมที่ 3"}],"scores":{"1_2":[40,13]},"po":{}}</script>
+<script>
+let S=JSON.parse(document.getElementById('data').textContent);
+let admin=false,art=null,dirty=false;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=id=>(S.teams.find(t=>t.id===id)||{name:'?'}).name;
+const num=v=>(v===undefined||v===null||v==='')?null:Number(v);
+const toast=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',2500)};
+
+function pairs(){const p=[];for(let i=0;i<S.teams.length;i++)for(let j=i+1;j<S.teams.length;j++)p.push([S.teams[i].id,S.teams[j].id]);return p}
+function standings(){
+  const r={};S.teams.forEach(t=>r[t.id]={id:t.id,p:0,w:0,l:0,pts:0});
+  pairs().forEach(([a,b])=>{const s=S.scores[a+'_'+b]||[];const x=num(s[0]),y=num(s[1]);
+    if(x===null||y===null)return;
+    r[a].p++;r[b].p++;r[a].pts+=x;r[b].pts+=y;
+    if(x>y){r[a].w++;r[b].l++}else if(y>x){r[b].w++;r[a].l++}});
+  return Object.values(r).sort((a,b)=>b.w-a.w||b.pts-a.pts);
+}
+function winnerOf(a,b,s){const x=num((s||[])[0]),y=num((s||[])[1]);if(x===null||y===null||x===y)return null;return x>y?a:b}
+
+function scoreCell(key,i,v){return admin?`<input type="number" data-k="${key}" data-i="${i}" value="${v===undefined||v===null?'':esc(v)}">`:(v===undefined||v===null||v===''?'-':esc(v))}
+
+function render(){
+  const st=standings();extra=[];
+  let h='';
+  // standings
+  h+=`<div class="card"><h2>🏆 ตารางคะแนน</h2><div class="sc"><table><tr><th>#</th><th>ทีม</th><th>แข่ง</th><th>W</th><th>L</th><th>คะแนนรวม</th></tr>`;
+  st.forEach((r,i)=>{h+=`<tr><td>${i+1}</td><td><b>${esc(nm(r.id))}</b></td><td>${r.p}</td><td class="w">${r.w}</td><td class="l">${r.l}</td><td><b>${r.pts}</b></td></tr>`});
+  h+=`</table></div><p class="note" style="margin:8px 0 0">เรียงตามจำนวนชนะ แล้วตามคะแนนรวม</p></div>`;
+  // matches
+  h+=`<div class="card"><h2>⚔️ ตารางแข่งขัน (เจอกันทุกทีม)</h2>`;
+  const ps=pairs();
+  if(!ps.length)h+=`<p class="note">ยังไม่มีคู่แข่งขัน</p>`;
+  ps.forEach(([a,b],n)=>{const k=a+'_'+b,s=S.scores[k]||[];const wn=winnerOf(a,b,s);
+    h+=`<div class="m"><div class="t ${wn===a?'w':''}">${esc(nm(a))}</div><div class="s">${scoreCell(k,0,s[0])} : ${scoreCell(k,1,s[1])}</div><div class="t ${wn===b?'w':''}">${esc(nm(b))}</div></div>`});
+  h+=`</div>`;
+  // bracket (3 teams)
+  h+=`<div class="card"><h2>🎯 รอบคัดตัวแทน CS</h2>`;
+  if(S.teams.length!==3){h+=`<p class="note">สายคัดตัวแทนตามแผนผังใช้กับ 3 ทีม (ขณะนี้มี ${S.teams.length} ทีม) ดูอันดับจากตารางคะแนนด้านบน</p>`}
+  else if(st.some(r=>r.p<2)){h+=`<p class="note">รอผลการแข่งขันรอบแรกให้ครบทุกคู่ (ทีมละ 2 แมตช์) ก่อน</p>`}
+  else if(new Set(st.map(r=>r.w)).size<3){h+=`<p class="note">ผลชนะ/แพ้ยังไม่ชัดเจน (เสมอหรือวนกัน) กรุณาตรวจคะแนนอีกครั้ง</p>`}
+  else{
+    const [ww,wl,ll]=st.map(r=>r.id);
+    const p1=S.po.p1||[],p2=S.po.p2||[];
+    const w1=winnerOf(wl,ll,p1),w2=w1?winnerOf(ww,w1,p2):null;
+    extra.push(['รอบ 2 vs 3 (WIN,LOSE vs LOSE,LOSE)',wl,ll,p1],['นัดชิงตัวแทน CS',ww,w1,p2]);
+    h+=`<p class="note" style="margin-top:0">อันดับ 1 (ชนะ 2 นัด) รอ · อันดับ 2 กับ 3 แข่งกัน · ผู้ชนะไปเจออันดับ 1 เพื่อหาตัวแทน CS</p>
+    <div class="tree">
+    <div class="node champ"><b>WIN เป็นตัวแทนของ CS · นัดชิง</b><div class="m"><div class="t ${w2===ww?'w':''}">${esc(nm(ww))}<small>WIN,WIN</small></div><div class="s">${scoreCell('p2',0,p2[0])} : ${scoreCell('p2',1,p2[1])}</div><div class="t ${w1&&w2===w1?'w':''}">${w1?esc(nm(w1)):'รอผล'}<small>WL,LL</small></div></div>${w2?'<div>🏅 ตัวแทน: '+esc(nm(w2))+'</div>':''}</div>
+    <div class="vl"></div>
+    <div class="kids">
+    <div class="kid"><div class="node"><b>WIN,WIN (รอแข่ง)</b>${esc(nm(ww))}</div></div>
+    <div class="kid"><div class="node"><b>WL,LL (ผู้ชนะ 2 vs 3)</b>${w1?esc(nm(w1)):'รอผล'}</div><div class="vl"></div>
+    <div class="node"><div class="m"><div class="t ${w1===wl?'w':''}">${esc(nm(wl))}<small>WIN,LOSE</small></div><div class="s">${scoreCell('p1',0,p1[0])} : ${scoreCell('p1',1,p1[1])}</div><div class="t ${w1===ll?'w':''}">${esc(nm(ll))}<small>LOSE,LOSE</small></div></div></div></div>
+    </div></div>`;
+  }
+  h+=`</div>`;
+  // admin panel
+  if(admin){
+    h+=`<div class="card"><h2>⚙️ จัดการทีม (แอดมิน)</h2>`;
+    S.teams.forEach(t=>{h+=`<div class="row" style="align-items:center"><input type="text" data-n="${t.id}" value="${esc(t.name)}"><button class="d" data-del="${t.id}">ลบ</button></div>`});
+    h+=`<div class="row"><input type="text" id="newTeam" placeholder="ชื่อทีมใหม่"><button id="addT">เพิ่มทีม</button></div>
+    <div class="row"><button id="pub">💾 บันทึกและเผยแพร่</button><button class="g" id="rst">ล้างคะแนนทั้งหมด</button></div>
+    <p class="note">กดบันทึกเพื่อให้ผู้ชมเห็นข้อมูลล่าสุด · เพิ่ม/ลบทีมแล้วตารางคู่แข่งจะสร้างใหม่อัตโนมัติ</p></div>`;
+  }
+  $('#app').innerHTML=h;
+  const all=ps.map(([a,b])=>['รอบแรก',a,b,S.scores[a+'_'+b]||[]]).concat(extra);
+  let done=0,sd='';
+  all.forEach(([lb,a,b,s])=>{
+    const x=num(s[0]),y=num(s[1]);
+    if(!a||!b||x===null||y===null){sd+=`<div class="hi"><small>${esc(lb)}</small><div class="hr"><span>${a?esc(nm(a)):'รอผล'} vs ${b?esc(nm(b)):'รอผล'}</span><span class="bp">ยังไม่แข่ง</span></div></div>`;return}
+    done++;
+    const bd=(me,o)=>me>o?'<span class="bw">ชนะ</span>':(me<o?'<span class="bl">แพ้</span>':'<span class="bp">เสมอ</span>');
+    sd+=`<div class="hi"><small>${esc(lb)} · ${x} : ${y}</small><div class="hr"><span>${esc(nm(a))}</span>${bd(x,y)}</div><div class="hr"><span>${esc(nm(b))}</span>${bd(y,x)}</div></div>`;
+  });
+  let chips='';st.forEach(r=>{chips+=`<span class="bp" style="display:inline-block;margin:2px">${esc(nm(r.id))}: แข่ง ${r.p} นัด</span>`});
+  $('#side').innerHTML=`<div class="card"><h2>📋 ผลแต่ละนัด</h2><p class="note" style="margin:0 0 6px">แข่งแล้ว ${done} / ${all.length} นัด</p><div>${chips}</div>${sd||'<p class="note">ยังไม่มีข้อมูล</p>'}</div>`;
+}
+
+document.addEventListener('change',e=>{
+  const t=e.target;if(!admin)return;
+  if(t.dataset.k){
+    const k=t.dataset.k,i=+t.dataset.i;
+    const box=(k==='p1'||k==='p2')?(S.po[k]=S.po[k]||[]):(S.scores[k]=S.scores[k]||[]);
+    box[i]=t.value===''?null:Number(t.value);dirty=true;render();
+  }else if(t.dataset.n){const x=S.teams.find(a=>a.id===+t.dataset.n);if(x&&t.value.trim()){x.name=t.value.trim();dirty=true;render()}}
+});
+document.addEventListener('click',async e=>{
+  const t=e.target;
+  if(t.id==='themeBtn'){setTheme(curDark()?'light':'dark',true)}
+  if(t.id==='loginBtn'){await initAdmin(true)}
+  if(!admin)return;
+  if(t.dataset.del){if(confirm('ลบทีมนี้?')){const id=+t.dataset.del;S.teams=S.teams.filter(a=>a.id!==id);
+    Object.keys(S.scores).forEach(k=>{if(k.split('_').includes(String(id)))delete S.scores[k]});S.po={};dirty=true;render()}}
+  if(t.id==='addT'){const v=$('#newTeam').value.trim();if(v){S.teams.push({id:S.nid++,name:v});S.po={};dirty=true;render()}}
+  if(t.id==='rst'){if(confirm('ล้างคะแนนทั้งหมด?')){S.scores={};S.po={};dirty=true;render()}}
+  if(t.id==='pub')await publish();
+});
+
+async function publish(){
+  if(!art){toast('ไม่มีสิทธิ์เผยแพร่');return}
+  const c=document.documentElement.cloneNode(true);
+  c.querySelector('#app').innerHTML='';c.querySelector('#side').innerHTML='';c.removeAttribute('data-theme');c.querySelector('#loginBtn').removeAttribute('style');c.querySelector('#themeBtn').textContent='🌙 โหมดมืด';
+  c.querySelector('#msg').removeAttribute('style');
+  c.querySelector('#msg').textContent='';
+  c.querySelector('#role').textContent='โหมดผู้ชม';
+  c.querySelector('#data').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+  try{await art.publish('<!DOCTYPE html>\n'+c.outerHTML);dirty=false;toast('บันทึกแล้ว')}
+  catch(err){toast('บันทึกไม่สำเร็จ: '+(err&&err.code||'error'))}
+}
+
+async function initAdmin(manual){
+  try{
+    const c=window.claude;if(!c){if(manual)toast('ต้องเปิดผ่านลิงก์ claude.ai');return}
+    const u=await c.use('user');art=await c.use('artifact');
+    const ok=u?await u.canEdit():false;
+    if(ok&&art){admin=true;$('#role').textContent='โหมดแอดมิน (แก้ไขได้)';$('#loginBtn').style.display='none';render()}
+    else if(manual)toast('ล็อกอิน claude.ai ด้วยบัญชีเจ้าของเว็บก่อน');
+  }catch(e){if(manual)toast('เข้าสู่ระบบไม่สำเร็จ')}
+}
+var extra=[];
+function curDark(){const d=document.documentElement.dataset.theme;return d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function setTheme(v,save){document.documentElement.dataset.theme=v;$('#themeBtn').textContent=v==='dark'?'☀️ โหมดสว่าง':'🌙 โหมดมืด';if(save){try{localStorage.setItem('pubg-theme',v)}catch(e){}}}
+let sv=null;try{sv=localStorage.getItem('pubg-theme')}catch(e){}
+if(sv==='dark'||sv==='light')setTheme(sv,false);else $('#themeBtn').textContent=curDark()?'☀️ โหมดสว่าง':'🌙 โหมดมืด';
+render();initAdmin(false);
+</script>
+
+
+</body></html>
