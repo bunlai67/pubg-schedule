@@ -95,6 +95,13 @@ const toast=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearT
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
 
+// แผนผังสายคัดตัวแทน CS (แสดงตอนยังรอผลรอบแรก)
+const BN=(t,c)=>`<div class="node${c?' '+c:''}" style="font-weight:800;font-size:13px">${t}</div>`;
+const BRACKET=`<div class="tree" style="margin-top:14px">${BN('WIN เป็นตัวแทนของ CS','champ')}<div class="vl"></div>
+<div class="kids"><div class="kid">${BN('WIN,WIN')}</div>
+<div class="kid">${BN('WL,LL')}<div class="vl"></div>
+<div class="kids"><div class="kid">${BN('WIN,LOSE')}</div><div class="kid">${BN('LOSE,LOSE')}</div></div></div></div></div>`;
+
 function pairs(){const p=[];for(let i=0;i<S.teams.length;i++)for(let j=i+1;j<S.teams.length;j++)p.push([S.teams[i].id,S.teams[j].id]);return p}
 function standings(){
   const r={};S.teams.forEach(t=>r[t.id]={id:t.id,p:0,w:0,l:0,pts:0});
@@ -125,8 +132,8 @@ function render(){
   // bracket (3 teams)
   h+=`<div class="card"><h2>🎯 รอบคัดตัวแทน CS</h2>`;
   if(S.teams.length!==3){h+=`<p class="note">สายคัดตัวแทนตามแผนผังใช้กับ 3 ทีม (ขณะนี้มี ${S.teams.length} ทีม) ดูอันดับจากตารางคะแนนด้านบน</p>`}
-  else if(st.some(r=>r.p<2)){h+=`<p class="note">รอผลการแข่งขันรอบแรกให้ครบทุกคู่ (ทีมละ 2 แมตช์) ก่อน</p>`}
-  else if(new Set(st.map(r=>r.w)).size<3){h+=`<p class="note">ผลชนะ/แพ้ยังไม่ชัดเจน (เสมอหรือวนกัน) กรุณาตรวจคะแนนอีกครั้ง</p>`}
+  else if(st.some(r=>r.p<2)){h+=`<p class="note">รอผลการแข่งขันรอบแรกให้ครบทุกคู่ (ทีมละ 2 แมตช์) ก่อน</p>`+BRACKET}
+  else if(new Set(st.map(r=>r.w)).size<3){h+=`<p class="note">ผลชนะ/แพ้ยังไม่ชัดเจน (เสมอหรือวนกัน) กรุณาตรวจคะแนนอีกครั้ง</p>`+BRACKET}
   else{
     const [ww,wl,ll]=st.map(r=>r.id);
     const p1=S.po.p1||[],p2=S.po.p2||[];
