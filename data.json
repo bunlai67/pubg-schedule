@@ -1,9 +1,9 @@
 {
- "nid": 4,
+ "nid": 6,
  "teams": [
   {
    "id": 1,
-   "name": "BUNLAI"
+   "name": "ทีมที่ 1"
   },
   {
    "id": 2,
@@ -16,8 +16,16 @@
  ],
  "scores": {
   "1_2": [
-   40,
-   13
+   null,
+   null
+  ],
+  "1_3": [
+   null,
+   null
+  ],
+  "2_3": [
+   null,
+   null
   ]
  },
  "po": {}
