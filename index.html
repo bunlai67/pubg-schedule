@@ -132,7 +132,8 @@ function render(){
   ps.forEach(([a,b],n)=>{const k=a+'_'+b,s=S.scores[k]||[];const wn=winnerOf(a,b,s);
     h+=`<div class="m"><div class="t ${wn===a?'w':''}">${esc(nm(a))}</div><div class="s">${scoreCell(k,0,s[0])} : ${scoreCell(k,1,s[1])}</div><div class="t ${wn===b?'w':''}">${esc(nm(b))}</div></div>`});
   h+=`</div>`;
-  // bracket (3 teams)
+  // bracket (3 teams) — ย้ายไปไว้บนสุด
+  const hPre=h;h='';
   h+=`<div class="card"><h2>🎯 รอบคัดตัวแทน CS</h2>`;
   if(S.teams.length!==3){h+=`<p class="note">สายคัดตัวแทนตามแผนผังใช้กับ 3 ทีม (ขณะนี้มี ${S.teams.length} ทีม) ดูอันดับจากตารางคะแนนด้านบน</p>`}
   else if(st.some(r=>r.p<2)){h+=`<p class="note">รอผลการแข่งขันให้ครบทุกคู่ก่อน (แพ้ออก) ขอให้โชคดี 🍀</p>`+BRACKET}
@@ -153,6 +154,7 @@ function render(){
     </div></div>`;
   }
   h+=`</div>`;
+  h=h+hPre;
   // admin panel
   if(admin){
     const hasTok=!!ls.get('pubg-gh-token');
