@@ -97,10 +97,10 @@ const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},se
 
 // แผนผังสายคัดตัวแทน CS (แสดงตอนยังรอผลรอบแรก)
 const BRACKET=`<div class="tree" style="margin-top:14px">
-<div class="node champ"><b>WIN เป็นตัวแทนของ CS · นัดชิง</b><div class="m"><div class="t">อันดับ 1<small>WIN,WIN</small></div><div class="s">vs</div><div class="t">ผู้ชนะ อันดับ 2 / 3<small>WL,LL</small></div></div></div>
+<div class="node champ"><b>WIN เป็นตัวแทนของ CS · นัดชิง</b><div class="m"><div class="t">อันดับ 1<small>WIN,WIN</small></div><div class="s">vs</div><div class="t">ผู้ท้าชิง<small>WL,LL</small></div></div></div>
 <div class="vl"></div>
 <div class="kids">
-<div class="kid"><div class="node"><b>WIN,WIN (รอแข่ง)</b>อันดับ 1 ชนะ 2 นัด</div></div>
+<div class="kid"><div class="node"><b>WIN,WIN (รอแข่ง)</b>อันดับ 1</div></div>
 <div class="kid"><div class="node"><b>WL,LL (ผู้ชนะ 2 vs 3)</b>ไปเจออันดับ 1</div><div class="vl"></div>
 <div class="node"><b>แพ้ออก</b><div class="m"><div class="t">อันดับ 2<small>WIN,LOSE</small></div><div class="s">vs</div><div class="t">อันดับ 3<small>LOSE,LOSE</small></div></div></div></div>
 </div></div>`;
