@@ -26,38 +26,41 @@ aside{position:sticky;top:calc(10px + env(safe-area-inset-top,0px))}
 .hr{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .bw,.bl,.bp{font-size:11px;border-radius:99px;padding:0 8px;font-weight:700;margin-left:4px}
 .bw{background:var(--ok);color:#fff}.bl{background:var(--no);color:#fff}.bp{background:var(--bd);color:var(--mu)}
-.tree{display:flex;flex-direction:column;align-items:center}
-.vl{width:2px;height:16px;background:var(--mu)}
-.kids{display:flex;gap:12px;width:100%;align-items:flex-start;justify-content:center;border-top:2px solid var(--mu);padding-top:16px}
-.kid{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
-.tree .node{width:100%}
-.tree .m .t,.tree .m .t:last-child{font-size:13px;text-align:center}.tree .m .t small{display:block;color:var(--mu);font-weight:400;font-size:10px}
 .bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
 h2{font-size:16px;margin:0 0 10px}
+h3{font-size:14px;margin:14px 0 4px}
 .sc{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--bd);white-space:nowrap}
 th{color:var(--mu);font-weight:600;font-size:12px}
 td:nth-child(2),th:nth-child(2){text-align:left}
-.m{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
-.m:last-child{border:0}
-.m .t{font-weight:600}.m .t:last-child{text-align:right}
-.s{font-weight:800;font-size:18px;text-align:center;min-width:76px}
+tr.top td{background:rgba(245,158,11,.12)}
 .w{color:var(--ok)}.l{color:var(--no)}
+.warn{color:var(--no);font-size:12px;font-weight:600}
 .tag{font-size:11px;background:var(--ac);color:#000;border-radius:99px;padding:1px 8px;font-weight:800}
 button{font:inherit;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;background:var(--ac);color:#000;font-weight:600}
 button:disabled{opacity:.6;cursor:wait}
 button.g{background:transparent;border:1px solid var(--bd);color:var(--tx)}
 button.d{background:var(--no);color:#fff;padding:4px 10px}
-input[type=number]{width:60px;padding:6px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit;text-align:center}
+input[type=number]{width:64px;padding:6px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit;text-align:center}
+select{padding:6px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit}
 input[type=text],input[type=password]{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;flex:1;min-width:0;width:100%}
 .row{display:flex;gap:8px;margin-top:10px}
-.br{display:grid;gap:10px}
-.node{border:1px dashed var(--bd);border-radius:10px;padding:10px;text-align:center}
-.node b{display:block;font-size:12px;color:var(--mu);font-weight:600}
-.champ{border:2px solid var(--ac);font-weight:800}
+.champ{border:2px solid var(--ac);border-radius:10px;padding:12px;text-align:center;font-weight:800}
+.champ .big{font-size:22px;color:var(--ac)}
 .note{color:var(--mu);font-size:13px}
+.tree{display:flex;flex-direction:column;align-items:center}
+.vl{width:2px;height:16px;background:var(--mu)}
+.kids{display:flex;gap:12px;width:100%;align-items:flex-start;border-top:2px solid var(--mu);padding-top:16px}
+.kid{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.node{border:1px dashed var(--bd);border-radius:10px;padding:10px;text-align:center;width:100%}
+.node>b{display:block;font-size:12px;color:var(--mu);font-weight:600}
+.node.champ{border:2px solid var(--ac)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:6px 0}
+.vs .t{font-weight:700}.vs .t small{display:block;color:var(--mu);font-weight:400;font-size:11px}
+.vs .x{font-weight:800;font-size:18px}
+@media (max-width:520px){.kids{flex-direction:column;align-items:stretch}.kid{width:100%}}
 #msg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--hd);color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;display:none;z-index:20}
 #mod{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
 #mod .box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;width:100%;max-width:340px}
@@ -66,7 +69,7 @@ input[type=text],input[type=password]{padding:8px;border:1px solid var(--bd);bor
 </style>
 </head>
 <body>
-<header><h1>PUBG <span>MOBILE</span> รอบคัดตัว IT <span class="b">GAME</span> 2026 · ตารางแข่งขันคัดทีม</h1><p>ทุกทีมแข่งเจอกันครบทุกทีม · ทีมที่เก่งจริง จงมาเป็นตัวแทนของ CS ซ่ะนะ</p></header>
+<header><h1>PUBG <span>MOBILE</span> รอบคัดตัว IT <span class="b">GAME</span> 2026 · ตารางแข่งขันคัดทีม</h1><p>รวมคะแนนทุกแมตช์ · อันดับ 1 รอ อันดับ 2 กับ 3 แข่งกัน ผู้ชนะเจออันดับ 1 เพื่อเป็นตัวแทนของ CS</p></header>
 <main>
 <div class="bar"><span class="note" id="role">โหมดผู้ชม</span><span><button class="g" id="themeBtn">🌙 โหมดมืด</button> <button class="g" id="loginBtn">เข้าสู่ระบบแอดมิน</button><button class="g" id="logoutBtn" style="display:none">ออกจากระบบ</button></span></div>
 <div class="lay"><div id="app"></div><aside id="side"></aside></div>
@@ -78,13 +81,16 @@ input[type=text],input[type=password]{padding:8px;border:1px solid var(--bd);bor
 <label for="lp">รหัสผ่าน</label><input type="password" id="lp" name="password" autocomplete="current-password">
 <div class="row"><button type="submit">เข้าสู่ระบบ</button><button type="button" class="g" id="lcancel">ยกเลิก</button></div>
 </form></div>
-<script id="data" type="application/json">{"nid":4,"teams":[{"id":1,"name":"ทีมที่ 1"},{"id":2,"name":"ทีมที่ 2"},{"id":3,"name":"ทีมที่ 3"}],"scores":{"1_2":[40,13]},"po":{}}</script>
+<script id="data" type="application/json">{"nid":5,"rounds":7,"teams":[{"id":1,"name":"ทีมที่ 1"},{"id":2,"name":"ทีมที่ 2"},{"id":3,"name":"ทีมที่ 3"},{"id":4,"name":"ทีมที่ 4"}],"res":{}}</script>
 <script>
 // ===== ตั้งค่า =====
 const REPO={owner:'bunlai67',repo:'pubg-schedule',branch:'main',file:'data.json'};
 // แฮช SHA-256 ของ "ชื่อผู้ใช้:รหัสผ่าน" (ไม่เก็บรหัสผ่านตรง ๆ ในโค้ด)
 const ADMIN_HASH='1dfb626e26de050fa261993cf663adf96ac4d3eeb2b9d9c467e9cea715508a1f';
 const API='https://api.github.com/repos/'+REPO.owner+'/'+REPO.repo+'/contents/'+REPO.file;
+// ===== กติกาคะแนน =====
+const PTS=[7,5,3,0];   // คะแนนอันดับ 1,2,3,4
+const KP=2;            // คะแนนต่อ Kill
 
 let S=JSON.parse(document.getElementById('data').textContent);
 let admin=false,dirty=false;
@@ -96,119 +102,146 @@ const toast=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearT
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
 
-// แผนผังสายคัดตัวแทน CS (แสดงตอนยังรอผลรอบแรก)
-const BRACKET=`<div class="tree" style="margin-top:14px">
-<div class="node champ"><b>WIN เป็นตัวแทนของ CS · นัดชิง</b><div class="m"><div class="t">อันดับ 1<small>WIN,WIN</small></div><div class="s">vs</div><div class="t">ผู้ท้าชิง<small>WL,LL</small></div></div></div>
-<div class="vl"></div>
-<div class="kids">
-<div class="kid"><div class="node"><b>WIN,WIN (รอแข่ง)</b>อันดับ 1</div></div>
-<div class="kid"><div class="node"><b>WL,LL (ผู้ชนะ 2 vs 3)</b>ไปเจออันดับ 1</div><div class="vl"></div>
-<div class="node"><b>แพ้ออก</b><div class="m"><div class="t">อันดับ 2<small>WIN,LOSE</small></div><div class="s">vs</div><div class="t">อันดับ 3<small>LOSE,LOSE</small></div></div></div></div>
-</div></div>`;
-
-function pairs(){const p=[];for(let i=0;i<S.teams.length;i++)for(let j=i+1;j<S.teams.length;j++)p.push([S.teams[i].id,S.teams[j].id]);return p}
+// ===== การคำนวณ =====
+const ent=(r,id)=>S.res[r+'_'+id]||[null,null];
+const rankPts=rk=>rk?(PTS[rk-1]||0):0;
+function entPts(e){const rk=num(e[0]),kl=num(e[1]);return rankPts(rk)+(kl||0)*KP}
+function entered(e){return num(e[0])!==null||num(e[1])!==null}
+function dupRank(r){const seen=new Set();for(const t of S.teams){const rk=num(ent(r,t.id)[0]);if(rk===null)continue;if(seen.has(rk))return true;seen.add(rk)}return false}
+function roundDone(r){return S.teams.length>0&&!dupRank(r)&&S.teams.every(t=>{const e=ent(r,t.id);return num(e[0])!==null&&num(e[1])!==null})}
 function standings(){
-  const r={};S.teams.forEach(t=>r[t.id]={id:t.id,p:0,w:0,l:0,pts:0});
-  pairs().forEach(([a,b])=>{const s=S.scores[a+'_'+b]||[];const x=num(s[0]),y=num(s[1]);
-    if(x===null||y===null)return;
-    r[a].p++;r[b].p++;r[a].pts+=x;r[b].pts+=y;
-    if(x>y){r[a].w++;r[b].l++}else if(y>x){r[b].w++;r[a].l++}});
-  return Object.values(r).sort((a,b)=>b.w-a.w||b.pts-a.pts);
+  const m={};S.teams.forEach(t=>m[t.id]={id:t.id,p:0,w:0,k:0,pp:0,kp:0,tot:0});
+  for(let r=1;r<=S.rounds;r++)S.teams.forEach(t=>{
+    const e=ent(r,t.id);if(!entered(e))return;
+    const x=m[t.id],rk=num(e[0]),kl=num(e[1])||0;
+    x.p++;if(rk===1)x.w++;x.k+=kl;x.pp+=rankPts(rk);x.kp+=kl*KP;x.tot=x.pp+x.kp;
+  });
+  // เรียงตาม: คะแนนรวม > จำนวนครั้งที่ได้ที่ 1 > Kill รวม
+  return Object.values(m).sort((a,b)=>b.tot-a.tot||b.w-a.w||b.k-a.k);
 }
-function winnerOf(a,b,s){const x=num((s||[])[0]),y=num((s||[])[1]);if(x===null||y===null||x===y)return null;return x>y?a:b}
+function doneCount(){let n=0;for(let r=1;r<=S.rounds;r++)if(roundDone(r))n++;return n}
 
-function scoreCell(key,i,v){return admin?`<input type="number" data-k="${key}" data-i="${i}" value="${v===undefined||v===null?'':esc(v)}">`:(v===undefined||v===null||v===''?'-':esc(v))}
+// ===== วาดหน้า =====
+function rankCell(r,id,v){
+  if(!admin)return v===null||v===undefined||v===''?'-':esc(v);
+  let o='<option value="">-</option>';for(let i=1;i<=S.teams.length;i++)o+=`<option value="${i}"${+v===i?' selected':''}>${i}</option>`;
+  return `<select data-k="${r}_${id}" data-i="0">${o}</select>`;
+}
+function killCell(r,id,v){
+  if(!admin)return v===null||v===undefined||v===''?'-':esc(v);
+  return `<input type="number" min="0" data-k="${r}_${id}" data-i="1" value="${v===undefined||v===null?'':esc(v)}">`;
+}
 
 function render(){
-  const st=standings();extra=[];
+  const st=standings(),done=doneCount(),R=S.rounds;
   let h='';
-  // standings
-  h+=`<div class="card"><h2>🏆 ตารางคะแนน</h2><div class="sc"><table><tr><th>#</th><th>ทีม</th><th>แข่ง</th><th>W</th><th>L</th><th>คะแนนรวม</th></tr>`;
-  st.forEach((r,i)=>{h+=`<tr><td>${i+1}</td><td><b>${esc(nm(r.id))}</b></td><td>${r.p}</td><td class="w">${r.w}</td><td class="l">${r.l}</td><td><b>${r.pts}</b></td></tr>`});
-  h+=`</table></div><p class="note" style="margin:8px 0 0">เรียงตามจำนวนชนะ แล้วตามคะแนนรวม</p></div>`;
-  // matches
-  h+=`<div class="card"><h2>⚔️ ตารางแข่งขัน (เจอกันทุกทีม)</h2>`;
-  const ps=pairs();
-  if(!ps.length)h+=`<p class="note">ยังไม่มีคู่แข่งขัน</p>`;
-  ps.forEach(([a,b],n)=>{const k=a+'_'+b,s=S.scores[k]||[];const wn=winnerOf(a,b,s);
-    h+=`<div class="m"><div class="t ${wn===a?'w':''}">${esc(nm(a))}</div><div class="s">${scoreCell(k,0,s[0])} : ${scoreCell(k,1,s[1])}</div><div class="t ${wn===b?'w':''}">${esc(nm(b))}</div></div>`});
-  h+=`</div>`;
-  // bracket (3 teams) — ย้ายไปไว้บนสุด
-  const hPre=h;h='';
+  // ตัวแทน CS (สายแพ้ออก: อันดับ 1 รอ · อันดับ 2 vs 3 · ผู้ชนะเจออันดับ 1)
+  S.po=S.po||{};
   h+=`<div class="card"><h2>🎯 รอบคัดตัวแทน CS</h2>`;
-  if(S.teams.length!==3){h+=`<p class="note">สายคัดตัวแทนตามแผนผังใช้กับ 3 ทีม (ขณะนี้มี ${S.teams.length} ทีม) ดูอันดับจากตารางคะแนนด้านบน</p>`}
-  else if(st.some(r=>r.p<2)){h+=`<p class="note">รอผลการแข่งขันให้ครบทุกคู่ก่อน (แพ้ออก) ขอให้โชคดี 🍀</p>`+BRACKET}
-  else if(new Set(st.map(r=>r.w)).size<3){h+=`<p class="note">ผลชนะ/แพ้ยังไม่ชัดเจน (เสมอหรือวนกัน) กรุณาตรวจคะแนนอีกครั้ง</p>`+BRACKET}
+  if(S.teams.length<3){h+=`<p class="note">ต้องมีอย่างน้อย 3 ทีมจึงจะแสดงสายแพ้ออก</p>`}
   else{
-    const [ww,wl,ll]=st.map(r=>r.id);
-    const p1=S.po.p1||[],p2=S.po.p2||[];
-    const w1=winnerOf(wl,ll,p1),w2=w1?winnerOf(ww,w1,p2):null;
-    extra.push(['รอบ 2 vs 3 (WIN,LOSE vs LOSE,LOSE)',wl,ll,p1],['นัดชิงตัวแทน CS',ww,w1,p2]);
-    h+=`<p class="note" style="margin-top:0">อันดับ 1 (ชนะ 2 นัด) รอ · อันดับ 2 กับ 3 แข่งกัน · ผู้ชนะไปเจออันดับ 1 เพื่อหาตัวแทน CS</p>
-    <div class="tree">
-    <div class="node champ"><b>WIN เป็นตัวแทนของ CS · นัดชิง</b><div class="m"><div class="t ${w2===ww?'w':''}">${esc(nm(ww))}<small>WIN,WIN</small></div><div class="s">${scoreCell('p2',0,p2[0])} : ${scoreCell('p2',1,p2[1])}</div><div class="t ${w1&&w2===w1?'w':''}">${w1?esc(nm(w1)):'รอผล'}<small>WL,LL</small></div></div>${w2?'<div>🏅 ตัวแทน: '+esc(nm(w2))+'</div>':''}</div>
+    const ready=done>=R;
+    const T=i=>ready?esc(nm(st[i].id)):'อันดับ '+(i+1);
+    const id1=ready?st[0].id:null,id2=ready?st[1].id:null,id3=ready?st[2].id:null;
+    const w1=ready&&(S.po.w1===id2||S.po.w1===id3)?S.po.w1:null;
+    const w2=ready&&w1&&(S.po.w2===id1||S.po.w2===w1)?S.po.w2:null;
+    const tie=ready&&[0,1,2].some(i=>st[i+1]&&st[i].tot===st[i+1].tot&&st[i].w===st[i+1].w&&st[i].k===st[i+1].k);
+    const sel=(k,ids,cur)=>`<select data-po="${k}"><option value="">- เลือกผู้ชนะ -</option>${ids.map(i=>`<option value="${i}"${cur===i?' selected':''}>${esc(nm(i))}</option>`).join('')}</select>`;
+    h+=ready
+      ?`<p class="note" style="margin-top:0">แข่งครบทุกแมตช์แล้ว · อันดับ 1 รอ อันดับ 2 กับ 3 แข่งกัน (แพ้ออก) ผู้ชนะไปเจออันดับ 1</p>`
+      :`<p class="note" style="margin-top:0">รอผลการแข่งขันให้ครบทุกคู่ก่อน (แพ้ออก) ขอให้โชคดี 🍀 (แข่งครบแล้ว ${done} / ${R} แมตช์)</p>`;
+    if(tie)h+=`<p class="warn">⚠️ คะแนนเท่ากันทุกเกณฑ์ในกลุ่มอันดับต้น ๆ ต้องตัดสินเพิ่มเติม</p>`;
+    h+=`<div class="tree">
+    <div class="node champ"><b>WIN เป็นตัวแทนของ CS · นัดชิง</b>
+      <div class="vs"><div class="t ${w2&&w2===id1?'w':''}">${T(0)}<small>WIN,WIN</small></div><div class="x">vs</div><div class="t ${w1&&w2===w1?'w':''}">${w1?esc(nm(w1)):'รอผล'}<small>WL,LL</small></div></div>
+      ${admin&&w1?`<div>${sel('w2',[id1,w1],w2)}</div>`:''}
+      ${w2?`<div class="big" style="margin-top:6px">🏅 ตัวแทน CS: ${esc(nm(w2))}</div>`:''}
+    </div>
     <div class="vl"></div>
     <div class="kids">
-    <div class="kid"><div class="node"><b>WIN,WIN (รอแข่ง)</b>${esc(nm(ww))}</div></div>
-    <div class="kid"><div class="node"><b>WL,LL (ผู้ชนะ 2 vs 3)</b>${w1?esc(nm(w1)):'รอผล'}</div><div class="vl"></div>
-    <div class="node"><div class="m"><div class="t ${w1===wl?'w':''}">${esc(nm(wl))}<small>WIN,LOSE</small></div><div class="s">${scoreCell('p1',0,p1[0])} : ${scoreCell('p1',1,p1[1])}</div><div class="t ${w1===ll?'w':''}">${esc(nm(ll))}<small>LOSE,LOSE</small></div></div></div></div>
+      <div class="kid"><div class="node"><b>WIN,WIN (รอแข่ง)</b><div style="font-weight:700">${T(0)}</div></div></div>
+      <div class="kid">
+        <div class="node"><b>WL,LL (ผู้ชนะ 2 vs 3)</b><div style="font-weight:700">${w1?esc(nm(w1)):'ไปเจออันดับ 1'}</div></div>
+        <div class="vl"></div>
+        <div class="node"><b>แพ้ออก</b>
+          <div class="vs"><div class="t ${w1&&w1===id2?'w':''}">${T(1)}<small>WIN,LOSE</small></div><div class="x">vs</div><div class="t ${w1&&w1===id3?'w':''}">${T(2)}<small>LOSE,LOSE</small></div></div>
+          ${admin&&ready?`<div>${sel('w1',[id2,id3],w1)}</div>`:''}
+        </div>
+      </div>
     </div></div>`;
   }
   h+=`</div>`;
-  h=h+hPre;
-  // admin panel
+  // ตารางคะแนน
+  h+=`<div class="card"><h2>🏆 ตารางคะแนน</h2><div class="sc"><table><tr><th>#</th><th>ทีม</th><th>แข่ง</th><th>ที่ 1</th><th>Kill</th><th>คะแนนอันดับ</th><th>คะแนน Kill</th><th>รวม</th></tr>`;
+  st.forEach((r,i)=>{h+=`<tr class="${i===0&&r.p>0?'top':''}"><td>${i+1}</td><td><b>${esc(nm(r.id))}</b></td><td>${r.p}</td><td>${r.w}</td><td>${r.k}</td><td>${r.pp}</td><td>${r.kp}</td><td><b>${r.tot}</b></td></tr>`});
+  h+=`</table></div><p class="note" style="margin:8px 0 0">อันดับ 1 = ${PTS[0]} · อันดับ 2 = ${PTS[1]} · อันดับ 3 = ${PTS[2]} · อันดับ 4 = ${PTS[3]} คะแนน · Kill ละ ${KP} คะแนน (นับ Kill รวมทั้งทีม)<br>เรียงตามคะแนนรวม ถ้าเท่ากันดูจำนวนครั้งที่ได้ที่ 1 แล้วดู Kill รวม</p></div>`;
+  // ผลแต่ละแมตช์
+  h+=`<div class="card"><h2>⚔️ ผลแต่ละแมตช์ (${R} แมตช์)</h2>`;
+  for(let r=1;r<=R;r++){
+    h+=`<h3>แมตช์ที่ ${r} ${roundDone(r)?'<span class="bw">ครบ</span>':''}${dupRank(r)?' <span class="warn">⚠️ อันดับซ้ำกัน</span>':''}</h3><div class="sc"><table><tr><th></th><th>ทีม</th><th>อันดับ</th><th>Kill</th><th>คะแนน</th></tr>`;
+    S.teams.forEach(t=>{const e=ent(r,t.id);
+      h+=`<tr><td></td><td>${esc(t.name)}</td><td>${rankCell(r,t.id,e[0])}</td><td>${killCell(r,t.id,e[1])}</td><td><b>${entered(e)?entPts(e):'-'}</b></td></tr>`});
+    h+=`</table></div>`;
+  }
+  h+=`</div>`;
+  // แอดมิน
   if(admin){
     const hasTok=!!ls.get('pubg-gh-token');
     h+=`<div class="card"><h2>⚙️ จัดการทีม (แอดมิน)</h2>`;
     S.teams.forEach(t=>{h+=`<div class="row" style="align-items:center"><input type="text" data-n="${t.id}" value="${esc(t.name)}"><button class="d" data-del="${t.id}">ลบ</button></div>`});
     h+=`<div class="row"><input type="text" id="newTeam" placeholder="ชื่อทีมใหม่"><button id="addT">เพิ่มทีม</button></div>
+    <div class="row" style="align-items:center"><span class="note">จำนวนแมตช์</span><input type="number" id="roundsIn" min="1" max="20" value="${R}"></div>
     <div class="row"><button id="pub">💾 บันทึกและเผยแพร่</button><button class="g" id="rst">ล้างคะแนนทั้งหมด</button></div>
-    <p class="note">${dirty?'⚠️ มีการแก้ไขที่ยังไม่ได้บันทึก · ':''}กดบันทึกเพื่อให้ผู้ชมเห็นข้อมูลล่าสุด (ผู้ชมจะเห็นภายใน ~1 นาที) · เพิ่ม/ลบทีมแล้วตารางคู่แข่งจะสร้างใหม่อัตโนมัติ</p>
+    <p class="note">${dirty?'⚠️ มีการแก้ไขที่ยังไม่ได้บันทึก · ':''}กดบันทึกเพื่อให้ผู้ชมเห็นข้อมูลล่าสุด (ผู้ชมจะเห็นภายใน ~1 นาที)</p>
     <h2 style="margin-top:16px">🔑 โทเคน GitHub</h2>
     <p class="note" style="margin:0">${hasTok?'บันทึกโทเคนไว้ในเบราว์เซอร์นี้แล้ว':'ต้องใส่โทเคนครั้งเดียวก่อนจึงจะบันทึกขึ้น GitHub ได้ (วิธีสร้างดูในคู่มือ)'}</p>
     <div class="row"><input type="password" id="tok" placeholder="${hasTok?'ใส่โทเคนใหม่เพื่อเปลี่ยน':'วางโทเคน github_pat_...'}" autocomplete="off"><button id="saveTok">เก็บโทเคน</button>${hasTok?'<button class="g" id="delTok">ลบ</button>':''}</div></div>`;
   }
   $('#app').innerHTML=h;
-  const all=ps.map(([a,b])=>['รอบแรก',a,b,S.scores[a+'_'+b]||[]]).concat(extra);
-  let done=0,sd='';
-  all.forEach(([lb,a,b,s])=>{
-    const x=num(s[0]),y=num(s[1]);
-    if(!a||!b||x===null||y===null){sd+=`<div class="hi"><small>${esc(lb)}</small><div class="hr"><span>${a?esc(nm(a)):'รอผล'} vs ${b?esc(nm(b)):'รอผล'}</span><span class="bp">ยังไม่แข่ง</span></div></div>`;return}
-    done++;
-    const bd=(me,o)=>me>o?'<span class="bw">ชนะ</span>':(me<o?'<span class="bl">แพ้</span>':'<span class="bp">เสมอ</span>');
-    sd+=`<div class="hi"><small>${esc(lb)} · ${x} : ${y}</small><div class="hr"><span>${esc(nm(a))}</span>${bd(x,y)}</div><div class="hr"><span>${esc(nm(b))}</span>${bd(y,x)}</div></div>`;
-  });
-  let chips='';st.forEach(r=>{chips+=`<span class="bp" style="display:inline-block;margin:2px">${esc(nm(r.id))}: แข่ง ${r.p} นัด</span>`});
-  $('#side').innerHTML=`<div class="card"><h2>📋 ผลแต่ละนัด</h2><p class="note" style="margin:0 0 6px">แข่งแล้ว ${done} / ${all.length} นัด</p><div>${chips}</div>${sd||'<p class="note">ยังไม่มีข้อมูล</p>'}</div>`;
+  // แถบข้าง
+  let sd='';
+  for(let r=1;r<=R;r++){
+    if(roundDone(r)){
+      const rows=S.teams.map(t=>({t,e:ent(r,t.id)})).sort((a,b)=>num(a.e[0])-num(b.e[0]));
+      sd+=`<div class="hi"><small>แมตช์ที่ ${r}</small>`+rows.map(x=>`<div class="hr"><span>${num(x.e[0])}. ${esc(x.t.name)} <small style="display:inline">(Kill ${num(x.e[1])})</small></span><b>${entPts(x.e)}</b></div>`).join('')+`</div>`;
+    }else{
+      const any=S.teams.some(t=>entered(ent(r,t.id)));
+      sd+=`<div class="hi"><small>แมตช์ที่ ${r}</small><div class="hr"><span>${any?'กรอกผลยังไม่ครบ':'ยังไม่แข่ง'}</span><span class="bp">รอผล</span></div></div>`;
+    }
+  }
+  $('#side').innerHTML=`<div class="card"><h2>📋 ผลแต่ละแมตช์</h2><p class="note" style="margin:0 0 6px">แข่งครบแล้ว ${done} / ${R} แมตช์</p>${sd}</div>`;
 }
 
-// เก็บตำแหน่งที่กำลังพิมพ์ไว้ ไม่ให้หลุดโฟกัสตอนวาดใหม่
+// รักษาตำแหน่งโฟกัสตอนวาดใหม่
 function keepFocusRender(){
-  const a=document.activeElement;
-  const info=a&&a.dataset&&(a.dataset.k!==undefined?{s:`[data-k="${a.dataset.k}"][data-i="${a.dataset.i}"]`}:a.dataset.n!==undefined?{s:`[data-n="${a.dataset.n}"]`}:null);
+  const a=document.activeElement;let s=null;
+  if(a&&a.dataset){if(a.dataset.k!==undefined)s=`[data-k="${a.dataset.k}"][data-i="${a.dataset.i}"]`;else if(a.dataset.n!==undefined)s=`[data-n="${a.dataset.n}"]`;else if(a.id==='roundsIn')s='#roundsIn'}
   render();
-  if(info){const el=document.querySelector(info.s);if(el)el.focus()}
+  if(s){const el=document.querySelector(s);if(el)el.focus()}
 }
 
 document.addEventListener('change',e=>{
   const t=e.target;if(!admin)return;
   if(t.dataset.k){
     const k=t.dataset.k,i=+t.dataset.i;
-    const box=(k==='p1'||k==='p2')?(S.po[k]=S.po[k]||[]):(S.scores[k]=S.scores[k]||[]);
-    box[i]=t.value===''?null:Number(t.value);dirty=true;render();
-  }else if(t.dataset.n){const x=S.teams.find(a=>a.id===+t.dataset.n);if(x&&t.value.trim()){x.name=t.value.trim();dirty=true;render()}}
+    const box=(S.res[k]=S.res[k]||[null,null]);
+    let v=t.value===''?null:Number(t.value);if(i===1&&v!==null)v=Math.max(0,Math.floor(v));
+    box[i]=v;dirty=true;keepFocusRender();
+  }else if(t.dataset.n){const x=S.teams.find(a=>a.id===+t.dataset.n);if(x&&t.value.trim()){x.name=t.value.trim();dirty=true;keepFocusRender()}}
+  else if(t.dataset.po){S.po=S.po||{};const v=t.value===''?null:Number(t.value);S.po[t.dataset.po]=v;if(t.dataset.po==='w1')S.po.w2=null;dirty=true;keepFocusRender()}
+  else if(t.id==='roundsIn'){const v=Math.min(20,Math.max(1,Math.floor(Number(t.value)||0)));S.rounds=v;dirty=true;keepFocusRender()}
 });
 document.addEventListener('click',async e=>{
   const t=e.target;
   if(t.id==='themeBtn'){setTheme(curDark()?'light':'dark',true)}
   if(t.id==='loginBtn'){openLogin()}
   if(t.id==='lcancel'||t.id==='mod'){closeLogin()}
-  if(t.id==='logoutBtn'){if(!dirty||confirm('มีการแก้ไขที่ยังไม่ได้บันทึก ออกจากระบบเลยไหม?')){setAdmin(false);ss.del('pubg-admin');loadRemote()}}
+  if(t.id==='logoutBtn'){if(!dirty||confirm('มีการแก้ไขที่ยังไม่ได้บันทึก ออกจากระบบเลยไหม?')){dirty=false;setAdmin(false);ss.del('pubg-admin');loadRemote()}}
   if(!admin)return;
   if(t.dataset.del){if(confirm('ลบทีมนี้?')){const id=+t.dataset.del;S.teams=S.teams.filter(a=>a.id!==id);
-    Object.keys(S.scores).forEach(k=>{if(k.split('_').includes(String(id)))delete S.scores[k]});S.po={};dirty=true;render()}}
-  if(t.id==='addT'){const v=$('#newTeam').value.trim();if(v){S.teams.push({id:S.nid++,name:v});S.po={};dirty=true;render()}}
-  if(t.id==='rst'){if(confirm('ล้างคะแนนทั้งหมด?')){S.scores={};S.po={};dirty=true;render()}}
+    Object.keys(S.res).forEach(k=>{if(k.split('_')[1]===String(id))delete S.res[k]});S.po={};dirty=true;render()}}
+  if(t.id==='addT'){const v=$('#newTeam').value.trim();if(v){S.teams.push({id:S.nid++,name:v});dirty=true;render()}}
+  if(t.id==='rst'){if(confirm('ล้างคะแนนทั้งหมด?')){S.res={};S.po={};dirty=true;render()}}
   if(t.id==='pub')await publish();
   if(t.id==='saveTok'){const v=$('#tok').value.trim();if(v){ls.set('pubg-gh-token',v);toast('เก็บโทเคนแล้ว');render()}else toast('กรุณาวางโทเคนก่อน')}
   if(t.id==='delTok'){ls.del('pubg-gh-token');toast('ลบโทเคนแล้ว');render()}
@@ -240,7 +273,8 @@ async function loadRemote(){
     const r=await fetch(API+'?ref='+REPO.branch+'&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});
     if(!r.ok)return; // ยังไม่มี data.json → ใช้ข้อมูลในหน้านี้ไปก่อน
     const d=await r.json();
-    if(d&&Array.isArray(d.teams)&&d.scores&&d.po){S=d;render()}
+    // รับเฉพาะข้อมูลรูปแบบใหม่ (ไฟล์ data.json แบบเก่าที่ไม่มี res/rounds จะถูกข้าม)
+    if(d&&Array.isArray(d.teams)&&d.res&&typeof d.res==='object'&&Number(d.rounds)>0){S=d;render()}
   }catch(e){}
 }
 function b64(str){const by=new TextEncoder().encode(str);let s='';by.forEach(c=>s+=String.fromCharCode(c));return btoa(s)}
@@ -266,7 +300,6 @@ async function publish(){
   render();
 }
 
-var extra=[];
 function curDark(){const d=document.documentElement.dataset.theme;return d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
 function setTheme(v,save){document.documentElement.dataset.theme=v;$('#themeBtn').textContent=v==='dark'?'☀️ โหมดสว่าง':'🌙 โหมดมืด';if(save)ls.set('pubg-theme',v)}
 const sv=ls.get('pubg-theme');
